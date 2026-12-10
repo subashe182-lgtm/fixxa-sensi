@@ -1,0 +1,238 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FIXxA SENSI</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #080811;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  text-align: center;
+  padding: 30px 10px;
+  background: #121020;
+  border-bottom: 2px solid #a855f7;
+}
+
+.logo {
+  font-size: 32px;
+  font-weight: bold;
+  letter-spacing: 3px;
+}
+
+.logo span { color: #bd55ff; }
+
+header p {
+  color: #aaa;
+  font-size: 11px;
+  margin-top: 8px;
+}
+
+.container {
+  max-width: 450px;
+  width: 92%;
+  margin: 30px auto;
+}
+
+.panel {
+  background: #151525;
+  border: 1px solid #7135a5;
+  border-radius: 15px;
+  padding: 22px;
+}
+
+h2 {
+  color: #ce8aff;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  margin: 17px 0 8px;
+  color: #ddd;
+  font-size: 14px;
+}
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  background: #090914;
+  border: 1px solid #70449b;
+  color: white;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+button {
+  width: 100%;
+  padding: 15px;
+  margin-top: 22px;
+  border: none;
+  border-radius: 8px;
+  background: linear-gradient(90deg,#7c3aed,#d946ef);
+  color: white;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+#result {
+  display: none;
+  margin-top: 25px;
+}
+
+.setting {
+  display: flex;
+  justify-content: space-between;
+  padding: 14px;
+  margin: 9px 0;
+  background: #25213a;
+  border-radius: 8px;
+}
+
+.setting strong {
+  color: #d69aff;
+  font-size: 19px;
+}
+
+.note {
+  color: #aaa;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 15px;
+}
+
+footer {
+  text-align: center;
+  color: #777;
+  padding: 25px;
+  font-size: 12px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">FIXxA <span>SENSI</span></div>
+  <p>FREE FIRE SENSITIVITY GENERATOR</p>
+</header>
+
+<div class="container">
+<div class="panel">
+
+<h2>GENERATE YOUR SENSI</h2>
+
+<label>Device Type</label>
+<select id="device">
+<option value="android">Android</option>
+<option value="iphone">iPhone</option>
+</select>
+
+<label>Phone Model</label>
+<input id="model" placeholder="Example: Vivo Y300">
+
+<label>RAM</label>
+<select id="ram">
+<option value="4">4 GB</option>
+<option value="6">6 GB</option>
+<option value="8" selected>8 GB</option>
+<option value="12">12 GB</option>
+<option value="16">16 GB</option>
+<option value="0">Not sure</option>
+</select>
+
+<button onclick="generate()">GENERATE SENSITIVITY</button>
+
+<div id="result">
+
+<h2>YOUR SENSITIVITY</h2>
+
+<div class="setting">General <strong id="g"></strong></div>
+<div class="setting">Red Dot <strong id="r"></strong></div>
+<div class="setting">2X Scope <strong id="two"></strong></div>
+<div class="setting">4X Scope <strong id="four"></strong></div>
+<div class="setting">Sniper Scope <strong id="sniper"></strong></div>
+<div class="setting">Free Look <strong id="free"></strong></div>
+
+<p class="note">
+DPI: This website does not change your phone DPI.
+Keep your current DPI setting.
+</p>
+
+<p class="note">
+These are suggested starting presets, not guaranteed
+headshots or zero recoil. Test and adjust in-game.
+</p>
+
+</div>
+</div>
+</div>
+
+<footer>
+© 2026 FIXxA SENSI | ALL RIGHTS RESERVED
+</footer>
+
+<script>
+function generate() {
+
+const device = document.getElementById("device").value;
+const ram = Number(document.getElementById("ram").value);
+const model = document.getElementById("model").value;
+
+if (!model.trim()) {
+alert("Please enter your phone model!");
+return;
+}
+
+let base;
+
+if (device === "iphone") {
+base = 180;
+} else if (ram <= 4) {
+base = 170;
+} else if (ram <= 6) {
+base = 180;
+} else if (ram <= 8) {
+base = 185;
+} else {
+base = 190;
+}
+
+const values = [
+base,
+base - 5,
+base - 12,
+base - 22,
+base - 55,
+base - 10
+];
+
+const ids = ["g","r","two","four","sniper","free"];
+
+ids.forEach((id,index) => {
+document.getElementById(id).textContent = values[index];
+});
+
+document.getElementById("result").style.display = "block";
+
+document.getElementById("result").scrollIntoView({
+behavior: "smooth"
+});
+}
+</script>
+
+</body>
+</html>
